@@ -3,6 +3,8 @@
 Minimalist, local real-time AI drawing studio for [InvokeAI](https://github.com/invoke-ai/InvokeAI) (FLUX.2 Klein).  
 Paint on the left canvas and watch the AI output update automatically on the right after every stroke — zero clicks, 100% local.
 
+![LiveCanvas Preview](assets/preview.png)
+
 ## Features
 - **True Live Mode:** Auto-generates after every stroke with latest-stroke-wins queueing and automatic cleanup of temporary frames.
 - **Full-Screen Split Workspace:** Draggable center divider (double-click to reset 50/50).

@@ -147,7 +147,13 @@ def _build_graph(
     height: int,
 ) -> dict[str, Any]:
     use_img2img = image_name is not None and strength < 0.995
-    denoising_start = round(max(0.0, min(0.95, 1.0 - strength)), 3) if use_img2img else 0.0
+    # Perceptual curve for FLUX.2 Klein's time-shifted flow schedule:
+    # maps user-friendly 0.25..0.99 slider into the sweet-spot denoising_start range (0.35..0.02)
+    if use_img2img:
+        t = max(0.0, min(1.0, (strength - 0.25) / 0.74))
+        denoising_start = round(0.35 * ((1.0 - t) ** 1.7), 3)
+    else:
+        denoising_start = 0.0
 
     nodes: dict[str, Any] = {
         "loader": {

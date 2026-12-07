@@ -414,7 +414,7 @@ body.resizing .splitter {
 .draw-toolbar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin-top: 8px;
   padding: 5px 8px;
   background: var(--surface-2);
@@ -511,20 +511,19 @@ input[type="range"] {
 }
 
 #brushSize {
-  width: 72px;
+  width: 60px;
 }
 
 #brushOpacity {
-  width: 72px;
+  width: 60px;
 }
 
 .palette {
   display: flex;
   align-items: center;
   gap: 5px;
-  flex: 1;
-  justify-content: flex-end;
-  min-width: 120px;
+  flex-wrap: wrap;
+  margin-left: auto;
 }
 
 .swatch {
